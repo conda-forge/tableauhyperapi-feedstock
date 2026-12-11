@@ -1,24 +1,24 @@
 context:
-  version: "0.0.26359.r07abb490"
-  wheel_version: "0.0.26359"
+  version: "0.0.26479.r96880f6a"
+  wheel_version: "0.0.26479"
 
   win_url: https://downloads.tableau.com/tssoftware/tableauhyperapi-cxx-windows-x86_64-release-main.${{ version }}.zip
-  win_sha256: ecf767b7db670c94b9481e923191bd3ffd411d3fb9b97f4db336f291f54fb3bc
+  win_sha256: d37f59511322c6060d24ac77a009e44819423ff85202d05a624e2dc64f856ff5
   mac_arm_url: https://downloads.tableau.com/tssoftware/tableauhyperapi-cxx-macos-arm64-release-main.${{ version }}.zip
-  mac_arm_sha256: e874120cfd2d0cfd4c4aed772e46de458d4eacc1a46c6feb1b1a5a85ae0c208f
+  mac_arm_sha256: 00bf8169ad480c1772c0ad16a1f485cd30ad663dfc8f21c1c50db22e578ec030
   mac_x86_url: https://downloads.tableau.com/tssoftware/tableauhyperapi-cxx-macos-x86_64-release-main.${{ version }}.zip
-  mac_x86_sha256: 4ca10d30fb7e8e97d396e4e34f85ae9a5ea946b4223a5e7f2f05f618e6083a39
+  mac_x86_sha256: 9b557fe606e1544a17badbef3f398876b5acf4598113cd2b800660e5d02b0305
   linux_url: https://downloads.tableau.com/tssoftware/tableauhyperapi-cxx-linux-x86_64-release-main.${{ version }}.zip
-  linux_sha256: e3e9dca5c777259f96d9bfa8f4a57e520bd2b9ddc2a1ab4d5a37c56e38b2ebcd
+  linux_sha256: b7492c21bbda4a226896e755874fb68ecd4454d82d72e2e81f48982126c106f3
 
-  win_wheel_url: https://files.pythonhosted.org/packages/86/8e/201564a232274c3814e591e3addd0352fae91f058aec76cced171a9857ac/tableauhyperapi-${{ wheel_version }}-py3-none-win_amd64.whl
-  win_wheel_sha256: fe6bc9f9e6ef8493f1be34e14c17176c188d744aea03c1dbd76fe2f6bd17f0fc
-  mac_arm_wheel_url: https://files.pythonhosted.org/packages/63/05/2e4f96bde98f6c149e16bd77568c9a299793eaa154b74b46a72aef3526e1/tableauhyperapi-${{ wheel_version }}-py3-none-macosx_13_0_arm64.whl
-  mac_arm_wheel_sha256: edf90c44ec8c0df585d6308c279ead6a54fa78415d71c26b6b766be39a8efbf5
-  mac_x86_wheel_url: https://files.pythonhosted.org/packages/b2/17/3e7b8ec39020384651d58a9a47e0b5fad4f8914e427da3c21db69aa020ae/tableauhyperapi-${{ wheel_version }}-py3-none-macosx_10_11_x86_64.whl
-  mac_x86_wheel_sha256: 25325fa9ba96227e81c1fd922d18e82135f3c63706413530c498da93973e5790
-  linux_wheel_url: https://files.pythonhosted.org/packages/9a/c7/4a28f220bbcd7b23e4bb90d42cf285584285f67de6a6ff334ff143f89281/tableauhyperapi-${{ wheel_version }}-py3-none-manylinux2014_x86_64.whl
-  linux_wheel_sha256: 69d4918116de4cbc28e546eabf492b0f8784cc3fe9f49f3f0a09cfcbe01a7d7f
+  win_wheel_url: https://files.pythonhosted.org/packages/e9/be/2dc0d08c8d9a133eaadea24082747b966fd68d8eda40afba7a14203ee604/tableauhyperapi-${{ wheel_version }}-py3-none-win_amd64.whl
+  win_wheel_sha256: 7a4f96d2a22351e944fea6db5d03ab5272ad4c0577acc987bfcb3739ed639502
+  mac_arm_wheel_url: https://files.pythonhosted.org/packages/ce/9a/cb288441dc58831de6a2e3d1eef6aad60c0da244b4c77276e9ebeb3e262e/tableauhyperapi-${{ wheel_version }}-py3-none-macosx_13_0_arm64.whl
+  mac_arm_wheel_sha256: e80e4dac6d8437ad8c20f36add7e523b18bc06d90d4c605a256c57df8df2c118
+  mac_x86_wheel_url: https://files.pythonhosted.org/packages/a6/c5/883497e5aea1815d470163ddc30f915e3741e008a468ecdb7d4dade3461b/tableauhyperapi-${{ wheel_version }}-py3-none-macosx_10_11_x86_64.whl
+  mac_x86_wheel_sha256: 960e276028137847a3870695d9c2d5a1392c173b1e119ff1146d24a75deca71a
+  linux_wheel_url: https://files.pythonhosted.org/packages/0a/19/576c16e7de218809b8e7ec5be3caee0ade89097a9b13ed06d58848fb2404/tableauhyperapi-${{ wheel_version }}-py3-none-manylinux2014_x86_64.whl
+  linux_wheel_sha256: 9f5ff04c0dc3c17224b7a3f36f297775f2f49aae084da84614003cd6508213bc
 
 recipe:
   name: tableauhyperapi
