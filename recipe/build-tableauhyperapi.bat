@@ -3,9 +3,11 @@ for %%f in (*.whl) do set WHEEL_FILE=%%f
 %PYTHON% -m pip install "%WHEEL_FILE%" -vv || exit /b 1
 
 set DIST_INFO=%PREFIX%\Lib\site-packages\tableauhyperapi-%PKG_VERSION%.dist-info
-copy /Y "%DIST_INFO%\LICENSE" . || exit /b 1
-copy /Y "%DIST_INFO%\NOTICES.txt" . || exit /b 1
-copy /Y "%DIST_INFO%\HYPER_API_OSS_disclosure.txt" . || exit /b 1
+set LICENSE_DIR=%DIST_INFO%
+if exist "%DIST_INFO%\licenses" set LICENSE_DIR=%DIST_INFO%\licenses
+copy /Y "%LICENSE_DIR%\LICENSE" . || exit /b 1
+copy /Y "%LICENSE_DIR%\NOTICES.txt" . || exit /b 1
+copy /Y "%LICENSE_DIR%\HYPER_API_OSS_disclosure.txt" . || exit /b 1
 
 REM The wheel bundles its own copy of the client library and Hyper engine.
 REM tableauhyperapi.impl.util.find_hyper_api_library() honors a HYPER_API_PATH
