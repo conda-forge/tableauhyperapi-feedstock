@@ -10,6 +10,8 @@ context:
   mac_x86_sha256: bcd4c3371b3d3e79c51720ad84bf4c11a65dff97d04500f7ead7959c70ad3cc7
   linux_url: https://downloads.tableau.com/tssoftware/tableauhyperapi-cxx-linux-x86_64-release-main.${{ version }}.zip
   linux_sha256: 7b5f16778702b49946f212babff17e73d7b36e3e7b11acc642cdf128dc0b29fc
+  linux_arm64_url: https://downloads.tableau.com/tssoftware/tableauhyperapi-cxx-linux-arm64-release-main.${{ version }}.zip
+  linux_arm64_sha256: bb257449451bf7970f6ff7becf576329d3f358d7afe2bfbbca30f82c5cecc4b5
 
   win_wheel_url: https://files.pythonhosted.org/packages/21/db/b59412e1961fd73a7f58f0fb666f607c3dac078c993c40f73d717f6840f3/tableauhyperapi-${{ wheel_version }}-py3-none-win_amd64.whl
   win_wheel_sha256: 90e62a64cd1d9004a0cc6595bb4c460dbba2ab9ddb6de994579a82c293f210ba
@@ -19,6 +21,8 @@ context:
   mac_x86_wheel_sha256: 28f7277f91a9d00d47b305ab6c1ff356557741276dbf1e93ba51f5b64e21597c
   linux_wheel_url: https://files.pythonhosted.org/packages/cf/d7/31ec873f06dff31022e8a25683158fa2c01af7748866fb2a24ccd1714dd7/tableauhyperapi-${{ wheel_version }}-py3-none-manylinux2014_x86_64.whl
   linux_wheel_sha256: a755a7e016714b84c7fb1cebaad65ed0a487653e784de0323fe69cc3dd20ee10
+  linux_arm64_wheel_url: https://files.pythonhosted.org/packages/a2/59/450582687f45ae604e69f358e7ac5d8d7bbd76b60e2e24d33912532c77fb/tableauhyperapi-${{ wheel_version }}-py3-none-manylinux2014_aarch64.whl
+  linux_arm64_wheel_sha256: 6290ab6d50672365f29940d302e2a21f13ca2b1c618e5cede219467b96910500
 
 recipe:
   name: tableauhyperapi
@@ -38,8 +42,8 @@ outputs:
       script:
         file: build
         env:
-          TABLEAU_URL: ${{ win_url if win else (mac_arm_url if (osx and arm64) else (mac_x86_url if osx else linux_url)) }}
-          TABLEAU_SHA256: ${{ win_sha256 if win else (mac_arm_sha256 if (osx and arm64) else (mac_x86_sha256 if osx else linux_sha256)) }}
+          TABLEAU_URL: ${{ win_url if win else (mac_arm_url if (osx and arm64) else (mac_x86_url if osx else (linux_arm64_url if (linux and aarch64) else linux_url))) }}
+          TABLEAU_SHA256: ${{ win_sha256 if win else (mac_arm_sha256 if (osx and arm64) else (mac_x86_sha256 if osx else (linux_arm64_sha256 if (linux and aarch64) else linux_sha256))) }}
     requirements:
       build:
         - curl
@@ -77,8 +81,8 @@ outputs:
       name: tableauhyperapi
       version: ${{ wheel_version }}
     source:
-      - url: ${{ win_wheel_url if win else (mac_arm_wheel_url if (osx and arm64) else (mac_x86_wheel_url if osx else linux_wheel_url)) }}
-        sha256: ${{ win_wheel_sha256 if win else (mac_arm_wheel_sha256 if (osx and arm64) else (mac_x86_wheel_sha256 if osx else linux_wheel_sha256)) }}
+      - url: ${{ win_wheel_url if win else (mac_arm_wheel_url if (osx and arm64) else (mac_x86_wheel_url if osx else (linux_arm64_wheel_url if (linux and aarch64) else linux_wheel_url))) }}
+        sha256: ${{ win_wheel_sha256 if win else (mac_arm_wheel_sha256 if (osx and arm64) else (mac_x86_wheel_sha256 if osx else (linux_arm64_wheel_sha256 if (linux and aarch64) else linux_wheel_sha256))) }}
     build:
       script:
         file: build-tableauhyperapi
