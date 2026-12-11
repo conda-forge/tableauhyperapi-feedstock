@@ -10,7 +10,11 @@ fi
 ${PYTHON} -m pip install ./*.whl -vv
 
 DIST_INFO="${SP_DIR}/tableauhyperapi-${PKG_VERSION}.dist-info"
-cp "${DIST_INFO}/LICENSE" "${DIST_INFO}/NOTICES.txt" "${DIST_INFO}/HYPER_API_OSS_disclosure.txt" .
+# Some wheel versions put these under dist-info/ directly, others under
+# dist-info/licenses/ (PEP 639 layout); use whichever is present.
+LICENSE_DIR="${DIST_INFO}"
+[ -d "${DIST_INFO}/licenses" ] && LICENSE_DIR="${DIST_INFO}/licenses"
+cp "${LICENSE_DIR}/LICENSE" "${LICENSE_DIR}/NOTICES.txt" "${LICENSE_DIR}/HYPER_API_OSS_disclosure.txt" .
 
 # Point HYPER_API_PATH at libtableauhyperapi's install instead of duplicating
 # the wheel's bundled client lib + Hyper engine (~260MB).
